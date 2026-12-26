@@ -77,6 +77,8 @@ body {
   border-radius: 50%;
   /* Preserves the image's original proportions while filling the square area, cropping excess content when necessary to prevent distortion. */
   object-fit: cover;
+  /* Prevents Flexbox from shrinking the profile image when the author's information exceeds available space. */
+  flex-shrink: 0;
 }
 
 .testimonial-profile-name {
@@ -90,6 +92,12 @@ body {
   color: #171717;
   /* Maintains proportional vertical text spacing as the author's name's font size changes. */
   line-height: 1.5;
+  /* Keeps the author's name on a single line to maintain a compact and consistent profile header. */
+  white-space: nowrap;
+  /* Clips text that exceeds the available width, preventing long names from overflowing the card. */
+  overflow: hidden;
+  /* Displays an ellipsis when the author's name exceeds the available width, indicating that text is truncated. */
+  text-overflow: ellipsis;
 }
 
 .testimonial-profile-username {
@@ -101,6 +109,10 @@ body {
   color: #525252;
   /* Maintains proportional vertical text spacing as the username's font size changes. */
   line-height: 1.5;
+  /* Keeps the username on a single line and displays an ellipsis when it exceeds the available width. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .testimonial-content {
@@ -112,6 +124,13 @@ body {
   color: #525252;
   /* Provides comfortable spacing between lines of text to improve readability across multiple lines. */
   line-height: 1.5;
+  /* Allows unusually long, uninterrupted strings to wrap when they would otherwise overflow the card. */
+  overflow-wrap: anywhere;
+}
+
+.testimonial-profile-info {
+  /* Allows the flex item to shrink below its intrinsic content width, preventing long text from expanding beyond the available space in the card. */
+  min-width: 0;
 }
 
 .credits {

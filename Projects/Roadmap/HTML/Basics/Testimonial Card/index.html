@@ -7,8 +7,9 @@
     <title>Testimonial Card | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Requests only the font weights used by the page, avoiding unnecessary font styles and variations. Uses font-display: swap to keep text visible while loading. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
@@ -23,8 +24,10 @@
         <header class="testimonial-profile">
           <!-- Uses img to display the author's profile picture. The empty alt attribute prevents redundant screen reader announcements because the author's name appears alongside it. -->
           <img
+            width="48"
+            height="48"
             class="testimonial-profile-image"
-            src="img/profile-thumbnail.png"
+            src="img/profile-thumbnail.webp"
             alt=""
           />
           <!-- Uses div to group the author's name and username for layout purposes without introducing unnecessary semantic meaning. -->
