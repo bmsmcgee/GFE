@@ -161,6 +161,10 @@ This project provided practical experience with:
 - Browser developer tools and Lighthouse auditing.
 - Incremental development and meaningful Git commits.
 
+## Live Demo
+
+[View the live Testimonial Card](https://bmsmcgee.github.io/GFE/Projects/Roadmap/HTML/Basics/Testimonial%20Card/)
+
 ## Author
 
 **Brandon McGee**
