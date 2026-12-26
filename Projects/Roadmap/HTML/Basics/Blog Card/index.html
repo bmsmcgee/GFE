@@ -7,8 +7,9 @@
     <title>Blog Card | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Requests only the font weights used throughout the page. Uses display=swap to keep text visible while the font loads. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
@@ -20,10 +21,12 @@
     <main class="blog-page">
       <!-- Uses article because the blog card represents a self-contained piece of content that can be reused independently of the page. -->
       <article class="blog-card">
-        <!-- Use img because the cover image is part of the article's content rather than a purely decorative background. Alternative text describes the image for users who cannot see it. -->
+        <!-- Uses img because the cover image is meaningful article content. WebP reduces the download size while retaining the original resolution. Width and height establish the image's intrinsic aspect ratio. Alt text describes the image for assistive technologies. -->
         <img
           class="blog-card-image"
-          src="img/spacejoy-YqFz7UMm8qE-unsplash.jpg"
+          src="img/blog-cover.webp"
+          width="640"
+          height="640"
           alt="Modern living room with neutral furnishings and natural light"
         />
         <!-- Uses div to group the article's text and link for layout and spacing without introducing unnecessary semantic meaning. -->
