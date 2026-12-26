@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <!-- [Delete this comment] This file is the main file for the challenge. For the most part, you should be editing this file. -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GreatFrontEnd Projects</title>
+    <!-- Uses title to identify the page in browser tabs, bookmarks, and assistive technologies. -->
+    <title>Testimonial Card | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,29 +12,38 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Tailwind CDN allows you to use Tailwind classes immediately in your HTML without any installation steps. 
-      If you're not using Tailwind, you may delete the <script> -->
-    <!-- Get started on Tailwind: https://tailwindcss.com/docs/installation/play-cdn -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
     <link rel="icon" href="img/favicon.ico" sizes="any" />
-    <style>
-      /* You may write styles inside this <style> tag or within `css/style.css`. */
-    </style>
   </head>
   <body>
-    <!-- Add your site or application content here -->
-    <h1 class="text-5xl text-center font-semibold pt-20">
-      Hello world! Write your content here.
-    </h1>
-
-    <!-- Sarah Dole
-      @sarahdole
-      I've been searching for high-quality abstract images for my design projects, 
-      and I'm thrilled to have found this platform. The variety and depth of creativity are astounding! 
-    -->
-
+    <!-- Uses main to identify the primary content of the page and provide a navigational landmark for assistive technologies. -->
+    <main class="testimonial-page">
+      <!-- Uses article because the testimonial is a self-contained piece of content that can be understood independently of the rest of the page. -->
+      <article class="testimonial-card">
+        <!-- Uses header because the author's profile serves as introductory content for the testimonial article. -->
+        <header class="testimonial-profile">
+          <!-- Uses img to display the author's profile picture. The empty alt attribute prevents redundant screen reader announcements because the author's name appears alongside it. -->
+          <img
+            class="testimonial-profile-image"
+            src="img/profile-thumbnail.png"
+            alt=""
+          />
+          <!-- Uses div to group the author's name and username for layout purposes without introducing unnecessary semantic meaning. -->
+          <div class="testimonial-profile-info">
+            <!-- Uses h1 for the author's display name because it serves as the primary heading of this standalone testimonial page. -->
+            <h1 class="testimonial-profile-name">Sarah Dole</h1>
+            <!-- Uses p to represent the author's username as standalone text rather than a heading or an interactive link. -->
+            <p class="testimonial-profile-username">@sarahdole</p>
+          </div>
+        </header>
+        <!-- Uses a blockquote to semantically identify the testimonial as an extended quotation from the author. -->
+        <blockquote class="testimonial-content">
+          <!-- Author's testimonial content -->
+          I've been searching for high-quality abstract images for my design
+          projects, and I'm thrilled to have found this platform. The variety
+          and depth of creativity are astounding!
+        </blockquote>
+      </article>
+    </main>
     <!-- Attribute this challenge to yourself! -->
     <div class="credits" data-gfe-screenshot-exclude="true">
       A challenge by
@@ -44,11 +53,10 @@
         >GreatFrontEnd Projects</a
       >. Built by
       <a
-        href="https://www.greatfrontend.com/projects/u/username"
+        href="https://www.greatfrontend.com/projects/u/bmsmcgee"
         target="_blank"
-        >Your Name</a
+        >Brandon McGee</a
       >.
     </div>
-    <script src="js/index.js"></script>
   </body>
 </html>
