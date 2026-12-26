@@ -10,6 +10,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* Creates a diagonal gradient matching the reference page background. */
+  background: linear-gradient(150deg, #f9fafb, #d2d6db);
 }
 
 * {
@@ -28,4 +30,112 @@ body {
 .credits a {
   color: #000;
   font-weight: bold;
+}
+
+.blog-page {
+  /* Uses Flexbox to horizontally center the blog card. */
+  display: flex;
+  justify-content: center;
+  /* Positions the card 120px from the top of the page. */
+  padding-top: 120px;
+  /* Maintains horizontal spacing on smaller screens. */
+  padding-inline: 16px;
+}
+
+.blog-card {
+  /* Allows the card to shrink on smaller screens while limiting its maximum width. */
+  width: 100%;
+  max-width: 340px;
+  /* Creates a white surface against the page background. */
+  background-color: #fff;
+  /* Rounds the card's corners. */
+  border-radius: 8px;
+  /* Clips the cover image to the card's rounded corners. */
+  overflow: hidden;
+}
+
+.blog-card-image {
+  /* Removes the default baseline gap beneath inline images. */
+  display: block;
+  /* Allows the image to fill the card's available width. */
+  width: 100%;
+  /* Maintains a consistent cover image height. */
+  height: 288px;
+  /* Fills the image area without distorting its original proportions. */
+  object-fit: cover;
+}
+
+.blog-card-content {
+  /* Adds vertical and horizontal spacing around the card content without affecting the full-width cover image. */
+  padding: 24px 16px;
+}
+
+.blog-card-category {
+  /* Allows the badge to fit its content while supporting padding. */
+  display: inline-block;
+  /* Applies the small typography scale from the style guide. */
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  /* Applies the success colours from the design system. */
+  color: #15803d;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  /* Creates spacing between the text and the badge border. */
+  padding: 1px 8px;
+  /* Creates a pill-shaped badge regardless of its content width. */
+  border-radius: 9999px;
+}
+
+.blog-card-title {
+  /* Removes default heading margins and adds spacing above the title. */
+  margin: 8px 0 0;
+  /* Applies the large typography scale from the style guide. */
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  /* Applies the primary text colour from the design system. */
+  color: #171717;
+}
+
+.blog-card-description {
+  /* Removes default paragraph margins and adds spacing above the description. */
+  margin: 12px 0 0;
+  /* Applies the base typography scale from the style guide. */
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  /* Uses secondary text colour to establish visual hierarchy. */
+  color: #525252;
+}
+
+.blog-card-link {
+  /* Aligns the link text and arrow icon horizontally. */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* Separates the link from the article description. */
+  margin-top: 24px;
+  /* Applies the base typography scale and interactive font weight. */
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  /* Applies the brand text colour from the design system. */
+  color: #4338ca;
+  /* Removes the default underline to match the reference design. */
+  text-decoration: none;
+}
+
+.blog-card-link:hover {
+  /* Darkens the brand colour to provide visual feedback when the user hovers over the link. */
+  color: #3730a3;
+}
+
+.blog-card-link:focus-visible {
+  /* Provides a visible focus indicator for keyboard navigation. */
+  outline: 2px solid #4f46e5;
+  /* Separates the focus indicator from the link text and icon. */
+  outline-offset: 2px;
+  /* Softens the corners of the focus indicator. */
+  border-radius: 4px;
 }
