@@ -2,11 +2,22 @@
 /* Be sure to delete the <style> tag in index.html if you want to use this stylesheet. */
 body {
   margin: 0;
-  font-family: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+  font-family:
+    "Noto Sans",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
     sans-serif;
   min-height: 100vh;
-
+  /* Creates a diagonal, page-wide gradient from off-white to light grey, providing contrast against the testimonial card. */
+  background: linear-gradient(150deg, #f9fafb, #d2d6db);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -14,6 +25,93 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+.testimonial-page {
+  /* Uses Flexbox to control the positioning of the testimonial card within the main page container. */
+  display: flex;
+  /* Centres the testimonial card horizontally along the Flexbox container's main axis. */
+  justify-content: center;
+  /* Positions the testimonial card below the top of the page without coupling the card to a specific layout. */
+  padding-top: 200px;
+  /* Maintains horizontal breathing room between the testimonial card and the viewport on smaller screens. */
+  padding-inline: 16px;
+}
+
+.testimonial-card {
+  /* Allows the card to shrink on smaller screens while limiting its maximum width on larger screens. */
+  width: 100%;
+  max-width: 340px;
+  /* Creates a solid white card surface to provide contrast against the page's gradient background. */
+  background-color: #fff;
+  /* Rounds all four corners equally to create a softer visual appearance. */
+  border-radius: 8px;
+  /* Creates consistent spacing between the card's edges and its content on all four sides. */
+  padding: 24px;
+  /* Layers two subtle shadows to create natural depth while keeping the card visually close to the backgorund. */
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  /* Uses Flexbox to arrange the author profile and testimonial content within a single layout. */
+  display: flex;
+  /* Changes the main axis to vertical so the author profile appears above the testimonial content. */
+  flex-direction: column;
+  /* Creates consistent vertical spacing between the author profile and the testimonial content. */
+  gap: 16px;
+}
+
+.testimonial-profile {
+  /* Uses Flexbox to position the profile image and author information horizontally beside each other. */
+  display: flex;
+  /* Vertically centres the profile image and author information along the Flexbox container's cross axis. */
+  align-items: center;
+  /* Creates consistent spacing between the profile image and author information without individual margins. */
+  gap: 16px;
+}
+
+.testimonial-profile-image {
+  /* Establishes a consistent image width while maintaining equal width and height through a square aspect ratio. */
+  width: 48px;
+  aspect-ratio: 1 / 1;
+  /* Creates a circular profile image regardless of its dimensions, provided the aspect ratio remains square. */
+  border-radius: 50%;
+  /* Preserves the image's original proportions while filling the square area, cropping excess content when necessary to prevent distortion. */
+  object-fit: cover;
+}
+
+.testimonial-profile-name {
+  /* Removes browser-defined heading margins so that spacing can be controlled explicitly by our layout. */
+  margin: 0;
+  /* Sets the author's name to a readable size relative to the root font size, respecting user preferences. */
+  font-size: 1.125rem;
+  /* Uses a semi-bold font weight to establish visual emphasis without making the heading excessively heavy. */
+  font-weight: 600;
+  /* Uses a near-black text colour to maintain strong contrast while creating a softer visual appearance. */
+  color: #171717;
+  /* Maintains proportional vertical text spacing as the author's name's font size changes. */
+  line-height: 1.5;
+}
+
+.testimonial-profile-username {
+  /* Removes browser-defined paragraph margins so that spacing between the name and username can be controlled explicitly by our layout. */
+  margin: 0;
+  /* Uses a smaller font size to establish the username as secondary information beneath the author's name. */
+  font-size: 0.875rem;
+  /* Uses a neutral grey to distinguish secondary profile information from the author's primary display name. */
+  color: #525252;
+  /* Maintains proportional vertical text spacing as the username's font size changes. */
+  line-height: 1.5;
+}
+
+.testimonial-content {
+  /* Removes browser-defined blockquote margins so the testimonial aligns with the card's internal padding. */
+  margin: 0;
+  /* Establishes a readable font size for the testimonial while respecting the user's root font-size preferences. */
+  font-size: 1rem;
+  /* Uses a neutral grey for the testimonial text to maintain readability and visual hierarchy. */
+  color: #525252;
+  /* Provides comfortable spacing between lines of text to improve readability across multiple lines. */
+  line-height: 1.5;
 }
 
 .credits {
