@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <!-- [Delete this comment] This file is the main file for the challenge. For the most part, you should be editing this file. -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GreatFrontEnd Projects</title>
+    <!-- Uses title to identify the page in browser tabs, bookmarks, and assistive technologies. -->
+    <title>Blog Card | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,42 +12,68 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Tailwind CDN allows you to use Tailwind classes immediately in your HTML without any installation steps. 
-      If you're not using Tailwind, you may delete the <script> -->
-    <!-- Get started on Tailwind: https://tailwindcss.com/docs/installation/play-cdn -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
     <link rel="icon" href="img/favicon.ico" sizes="any" />
-    <style>
-      /* You may write styles inside this <style> tag or within `css/style.css`. */
-    </style>
   </head>
+
   <body>
-    <!-- Add your site or application content here -->
-    <h1 class="text-5xl text-center font-semibold pt-20">
-      Hello world! Write your content here.
-    </h1>
-
-    <!-- Interior
-      Top 5 Living Room Inspirations
-      Curated vibrants colors for your living, make it pop & calm in the same time.
-      Read more -->
-
+    <!-- Uses main to identify the primary content of the page and provide a navigational landmark for assistive technologies. -->
+    <main class="blog-page">
+      <!-- Uses article because the blog card represents a self-contained piece of content that can be reused independently of the page. -->
+      <article class="blog-card">
+        <!-- Use img because the cover image is part of the article's content rather than a purely decorative background. Alternative text describes the image for users who cannot see it. -->
+        <img
+          class="blog-card-image"
+          src="img/spacejoy-YqFz7UMm8qE-unsplash.jpg"
+          alt="Modern living room with neutral furnishings and natural light"
+        />
+        <!-- Uses div to group the article's text and link for layout and spacing without introducing unnecessary semantic meaning. -->
+        <div class="blog-card-content">
+          <!-- Uses span because the category is a short, non-interactive text label that does not require its own semantic section. -->
+          <span class="blog-card-category">Interior</span>
+          <!-- Uses h1 because the article title is the primary heading of this standalone blog card page. -->
+          <h1 class="blog-card-title">Top 5 Living Room Inspirations</h1>
+          <!-- Uses p because the description is a standalone paragraph that summarizes the article's content. -->
+          <p class="blog-card-description">
+            Curated vibrants colors for your living, make it pop &amp; calm in
+            the same time.
+          </p>
+          <!-- Uses a because Read more represents navigation to the full article rather than an action performed on the current page. -->
+          <a class="blog-card-link" href="#">
+            Read more
+            <!-- Uses an inline SVG for a scalable arrow icon without requiring an external image or icon library. Hides the decorative icon from assistive technologies because the link text already communicates its purpose. -->
+            <svg
+              class="blog-card-link-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M16.172 11 10.808 5.636l1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+              />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </main>
     <!-- Attribute this challenge to yourself! -->
     <div class="credits" data-gfe-screenshot-exclude="true">
       A challenge by
       <a
         href="https://www.greatfrontend.com/projects?ref=challenges"
         target="_blank"
+        rel="noopener noreferrer"
         >GreatFrontEnd Projects</a
       >. Built by
       <a
-        href="https://www.greatfrontend.com/projects/u/username"
+        href="https://www.greatfrontend.com/projects/u/bmsmcgee"
         target="_blank"
-        >Your Name</a
+        rel="noopener noreferrer"
+        >Brandon McGee</a
       >.
     </div>
-    <script src="js/index.js"></script>
   </body>
 </html>
