@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <!-- [Delete this comment] This file is the main file for the challenge. For the most part, you should be editing this file. -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GreatFrontEnd Projects</title>
+    <!-- Identifies the project in browser tabs, bookmarks and search results. -->
+    <title>Profile Card | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,44 +12,131 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Tailwind CDN allows you to use Tailwind classes immediately in your HTML without any installation steps. 
-      If you're not using Tailwind, you may delete the <script> -->
-    <!-- Get started on Tailwind: https://tailwindcss.com/docs/installation/play-cdn -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
     <link rel="icon" href="img/favicon.ico" sizes="any" />
-    <style>
-      /* You may write styles inside this <style> tag or within `css/style.css`. */
-    </style>
   </head>
   <body>
-    <!-- Add your site or application content here -->
-    <h1 class="text-5xl text-center font-semibold pt-20">
-      Hello world! Write your content here.
-    </h1>
-
-    <!-- 
-      Sarah Dole
-      Front End Engineer @ Microsoft
-      I turn coffee into bugs which are fixed by someone else. Certified Stack Overflow and ChatGPT developer.
-      Contact me
-     -->
-
-    <!-- Attribute this challenge to yourself! -->
+    <!-- Uses main to identify the primary content of the page. The clas provides a styling hook for positioning the profile card. -->
+    <main class="profile-page">
+      <!-- Uses article because the profile card is a self-contained piece of content that could be reused independently. -->
+      <article class="profile-card">
+        <!-- Uses div to group the avatar, name, job title and biography. This grouping allows us to control their layout and spacing independently from the contact button and social links. -->
+        <div class="profile-card-details">
+          <!-- Uses img because the avatar is meaningful profile content. Alt text identifies the person depicted for assistive technologies. -->
+          <img
+            class="profile-card-avatar"
+            src="img/profile.png"
+            alt="Portrait of Sarah Dole"
+          />
+          <!-- Uses div to group the profile name and job title. This allows their spacing to be controlled independently from the larger gaps between the other profile details. -->
+          <div class="profile-card-identity">
+            <!-- Uses h1 because the profile name is the primary heading of this standalone profile page. -->
+            <h1 class="profile-card-name">Sarah Dole</h1>
+            <!-- Uses p because the job title provides supporting information about the profile rather than introducing a new section. -->
+            <p class="profile-card-role">Front End Engineer @ Microsoft</p>
+          </div>
+          <!-- Uses p because the biography is a paragraph of descriptive content about the person represented by the profile card. -->
+          <p class="profile-card-bio">
+            I turn coffee into bugs which are fixed by someone else. Certified
+            Stack Overflow and ChatGPT developer.
+          </p>
+        </div>
+        <!-- Uses div to group the contact link and social media links. This allows their layout and spacing to be controlled independently from the profile details section. -->
+        <div class="profile-card-actions">
+          <!-- Uses a because contacting the profile owner would navigate to a contact destination rather than perform an in-page action. Uses a placeholder destination because no contact URL is provided. -->
+          <a class="profile-card-contact" href="#">Contact me</a>
+          <!-- Uses nav to group the social media navigation links. The accessible label distinguishes this navigation landmark from any other navigation sections on the page. -->
+          <nav class="profile-card-socials" aria-label="Social media">
+            <!-- Uses a for navigation to a social media profile. The aria-label provides an accessible name for the icon-only link. The href is a placeholder until a destination is provided. -->
+            <a class="profile-card-social-link" href="#" aria-label="GitHub">
+              <!-- Uses an inline SVG to render the Remix Icon GitHub logo. Hides the decorative icon from assistive technologies. Uses currentColor to injerit the link's CSS colour. -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.481 0-.237-.009-.866-.014-1.7-2.782.604-3.369-1.341-3.369-1.341-.455-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.004.071 1.532 1.03 1.532 1.03.892 1.529 2.341 1.087 2.91.831.091-.646.349-1.087.635-1.337-2.221-.253-4.555-1.111-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.269.098-2.644 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.58 9.58 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.375.203 2.391.1 2.644.64.699 1.028 1.592 1.028 2.683 0 3.842-2.337 4.687-4.566 4.935.359.31.679.921.679 1.856 0 1.34-.012 2.421-.012 2.75 0 .267.18.578.688.48C19.137 20.163 22 16.417 22 12c0-5.523-4.477-10-10-10Z"
+                />
+              </svg>
+            </a>
+            <!-- Uses a to navigate to a LinkedIn profile. The aria-label identifies the purpose of the icon-only link. The href remains a placeholder because no profile URL is provided. -->
+            <a class="profile-card-social-link" href="#" aria-label="LinkedIn">
+              <!-- Uses an inline SVG for the Remix Icon LinkedIn logo. Hides the decorative icon from assistive technologies. Inherits the link's CSS colour through currentColor. -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M18.336 18.339H15.67V14.162C15.67 13.166 15.65 11.884 14.282 11.884C12.892 11.884 12.68 12.969 12.68 14.089V18.339H10.014V9.75H12.574V10.921H12.609C12.966 10.246 13.837 9.534 15.137 9.534C17.838 9.534 18.337 11.312 18.337 13.625V18.339H18.336ZM7.004 8.575C6.146 8.575 5.457 7.88 5.457 7.027C5.457 6.175 6.147 5.481 7.004 5.481C7.859 5.481 8.552 6.175 8.552 7.027C8.552 7.88 7.858 8.575 7.004 8.575ZM8.34 18.339H5.667V9.75H8.34V18.339ZM19.67 3H4.329C3.594 3 3 3.581 3 4.298V19.702C3 20.419 3.594 21 4.329 21H19.669C20.403 21 21 20.419 21 19.702V4.298C21 3.581 20.403 3 19.669 3H19.67Z"
+                />
+              </svg>
+            </a>
+            <!-- Uses a to navigate to an Instagram profile. The aria-label provides an accessible name for the icon-only link. The href remains a placeholder until a destination is provided. -->
+            <a class="profile-card-social-link" href="#" aria-label="Instagram">
+              <!-- Uses an inline SVG for the Remix Icon Instagram logo. Hides the decorative icon from assistive technologies. Inherits the link's CSS colour through currentColor. -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 2C14.717 2 15.056 2.01 16.122 2.06C17.187 2.11 17.912 2.277 18.55 2.525C19.21 2.779 19.766 3.123 20.322 3.678C20.831 4.178 21.224 4.783 21.475 5.45C21.722 6.088 21.89 6.813 21.94 7.878C21.987 8.944 22 9.283 22 12C22 14.717 21.99 15.056 21.94 16.122C21.89 17.187 21.722 17.912 21.475 18.55C21.224 19.217 20.831 19.822 20.322 20.322C19.822 20.831 19.217 21.224 18.55 21.475C17.912 21.722 17.187 21.89 16.122 21.94C15.056 21.987 14.717 22 12 22C9.283 22 8.944 21.99 7.878 21.94C6.813 21.89 6.088 21.722 5.45 21.475C4.783 21.224 4.178 20.831 3.678 20.322C3.169 19.822 2.776 19.217 2.525 18.55C2.277 17.912 2.11 17.187 2.06 16.122C2.013 15.056 2 14.717 2 12C2 9.283 2.01 8.944 2.06 7.878C2.11 6.813 2.277 6.088 2.525 5.45C2.776 4.783 3.169 4.178 3.678 3.678C4.178 3.169 4.783 2.776 5.45 2.525C6.088 2.277 6.813 2.11 7.878 2.06C8.944 2.013 9.283 2 12 2ZM12 7C9.239 7 7 9.239 7 12C7 14.761 9.239 17 12 17C14.761 17 17 14.761 17 12C17 9.239 14.761 7 12 7ZM12 15C10.343 15 9 13.657 9 12C9 10.343 10.343 9 12 9C13.657 9 15 10.343 15 12C15 13.657 13.657 15 12 15ZM18.5 6.75C18.5 6.06 17.94 5.5 17.25 5.5C16.56 5.5 16 6.06 16 6.75C16 7.44 16.56 8 17.25 8C17.94 8 18.5 7.44 18.5 6.75Z"
+                />
+              </svg>
+            </a>
+            <!-- Uses a to navigate to an X (formerly Twitter) profile. The aria-label provides an accessible name for the icon-only link. The href remains a placeholder because no profile URL is provided. -->
+            <a
+              class="profile-card-social-link"
+              href="#"
+              aria-label="X (formerly Twitter)"
+            >
+              <!-- Uses an inline SVG to render the X logo. Hides the decorative icon from assistive technologies. Inherits the link's CSS colour through currentColor. -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3l13.31 17.404Z"
+                />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <!-- Credits the challenge provider and identifies the developer. Excludes the attribution from GreatFrontEnd screenshot comparisons. -->
     <div class="credits" data-gfe-screenshot-exclude="true">
       A challenge by
       <a
         href="https://www.greatfrontend.com/projects?ref=challenges"
         target="_blank"
+        rel="noopener noreferrer"
         >GreatFrontEnd Projects</a
       >. Built by
       <a
-        href="https://www.greatfrontend.com/projects/u/username"
+        href="https://www.greatfrontend.com/projects/u/bmsmcgee"
         target="_blank"
-        >Your Name</a
+        rel="noopener noreferrer"
+        >Brandon McGee</a
       >.
     </div>
-    <script src="js/index.js"></script>
   </body>
 </html>
