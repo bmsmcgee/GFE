@@ -1,11 +1,50 @@
-/* Put any custom CSS styles here.  */
+/* Centralizes reusable design values to maintain consistency across the desktop navbar and mobile navigation menu. */
+:root {
+  /* Typography */
+  --font-family: "Noto Sans", sans-serif;
+
+  /* Text colors */
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-white: #ffffff;
+  --text-disabled: #a3a3a3;
+
+  /* Background colors */
+  --bg-white: #ffffff;
+  --bg-hover: #fafafa;
+  --bg-disabled: #f5f5f5;
+  --bg-brand: #4338ca;
+  --bg-brand-hover: #3730a3;
+
+  /* Border colors */
+  --border-primary: #e5e5e5;
+  --border-focus: #4f46e5;
+
+  /* Icon colors */
+  --icon-emphasize: #404040;
+
+  /* Shared component dimensions */
+  --navbar-max-width: 1280px;
+  --button-min-height: 44px;
+  --button-border-radius: 4px;
+}
+
 /* Be sure to delete the <style> tag in index.html if you want to use this stylesheet. */
 body {
+  /* Removes the browser's default outer spacing. */
   margin: 0;
-  font-family: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
-    sans-serif;
+  /* Uses the shared font-family design token. */
+  font-family: var(--font-family);
+  /* Establishes the default typography for inherited text. */
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-primary);
+  /* Ensures the background covers at least the full viewport height. */
   min-height: 100vh;
+  /* Recreates the gradient background from the reference design. */
+  background: linear-gradient(150deg, #f9fafb, #d2d6db);
+  /* Retains the starter template's font rendering preferences. */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -27,4 +66,188 @@ body {
 .credits a {
   color: #000;
   font-weight: bold;
+}
+
+/* Controls the outer spacing of the header independently from the navbar's internal layout. */
+.site-header {
+  /* Positions the navbar 28px from the top of the viewport. */
+  padding-top: 28px;
+}
+
+/* Establishes the horizontal layout of the desktop navbar. */
+.navbar {
+  /* Uses Flexbox to arrange the navbar's direct children horizontally. */
+  display: flex;
+  /* Vertically centers the logo, navigation links and action links. */
+  align-items: center;
+  /* Aligns the navbar groups from the start of the container. */
+  justify-content: flex-start;
+  /* Establishes consistent spacing between the navbar groups. */
+  gap: 96px;
+  /* Prevents the navbar from exceeding the design's maximum width. */
+  max-width: var(--navbar-max-width);
+  /* Horizontally centers the navbar within the viewport. */
+  margin-inline: auto;
+  /* Provides horizontal spacing between the content and the container edges. */
+  padding-inline: 32px;
+}
+
+/* Establishes consistent logo dimensions across desktop and mobile */
+.navbar-logo img {
+  /* Removes the baseline spacing associated with inline images. */
+  display: block;
+  /* Establishes a consistent logo width across both navigation menus. */
+  width: 112px;
+  /* Preserves the SVG's intrinsic aspect ratio. */
+  height: auto;
+}
+
+/* Establishes the horizontal layout of the desktop navigation links. */
+.navbar-links {
+  /* Arranges the list items horizontally. */
+  display: flex;
+  /* Vertically aligns the navigation items. */
+  align-items: center;
+  /* Establishes consistent spacing between navigation items. */
+  gap: 36px;
+  /* Removes the browser's default unordered list styling. */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Establishes the default appearance of desktop navigation links. */
+.navbar-links a {
+  /* Uses the secondary text color from the design system. */
+  color: var(--text-secondary);
+  /* Applies the typography specified for interactive elements. */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  /* Removes the browser's default link underline. */
+  text-decoration: none;
+  /* Provides a consistent interactive area around each link. */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--button-min-height);
+}
+
+/* Controls the horizontal arrangement of the desktop action links. */
+.navbar-actions {
+  /* Arranges the primary and secondary actions horizontally. */
+  display: flex;
+  /* Vertically aligns both action links. */
+  align-items: center;
+  /* Maintains consistent spacing between the action links. */
+  gap: 16px;
+  /* Consumes the remaining horizontal space before the action group, pushing both action links to the right edge of the navbar. */
+  margin-left: auto;
+}
+
+/* Defines the shared appearance of primary and secondary action links across both desktop and mobile navigation. */
+.button {
+  /* Centers the text horizontally and vertically. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Establishes consistent button dimensions and internal spacing. */
+  min-height: var(--button-min-height);
+  padding: 9px 16px;
+  /* Applies the typography specified for interactive elements. */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  /* Prevents button text from wrapping onto multiple lines. */
+  white-space: nowrap;
+  /* Reserves space for a border without affecting dimensions when individual button variants define their border colors. */
+  border: 1px solid transparent;
+  border-radius: var(--button-border-radius);
+  /* Reinforces that the element is interactive. */
+  cursor: pointer;
+  /* Provides consistent elevation across both button variants. */
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+/* Defines the default appearance of secondary action links. */
+.button-secondary {
+  /* Uses a white background with dark text for visual contrast. */
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  /* Defines the button boundary against the light page background. */
+  border-color: var(--border-primary);
+}
+
+/* Defines the default appearance of primary action links. */
+.button-primary {
+  /* Uses the brand background and white text to emphasize the primary navigation action. */
+  background-color: var(--bg-brand);
+  color: var(--text-white);
+  /* Matches the border to the background for a consistent appearance. */
+  border-color: var(--bg-brand);
+}
+
+/* Hides the hamburger button by default because desktop users have direct access to the navigation and action links. */
+.navbar-menu-toggle {
+  display: none;
+}
+
+/* Provides visual feedback when hovering over a desktop navigation link. */
+.navbar-links a:hover {
+  /* Darkens the text to emphasize the hovered navigation destination. */
+  color: var(--text-primary);
+}
+
+/* Provides a visible focus indicator when navigating using a keyboard. */
+.navbar-links a:focus-visible {
+  /* Uses the brand focus color to identify the focused link. */
+  outline: 2px solid var(--border-focus);
+  /* Separates the focus indicator from the element's boundary. */
+  outline-offset: 4px;
+  /* Softens the corners of the focus indicator. */
+  border-radius: 4px;
+}
+
+/* Provides a visual feedback when hovering over a secondary action link. */
+.button-secondary:hover {
+  /* Subtly darkens the background using the design system's hover color. */
+  background-color: var(--bg-hover);
+}
+
+/* Provides visual feedback when hovering over a primary action link. */
+.button-primary:hover {
+  /* Uses the darker brand color to emphasize the hovered action. */
+  background-color: var(--bg-brand-hover);
+  /* Matches the border to the hovered background color. */
+  border-color: var(--bg-brand-hover);
+}
+
+/* Provides a visible focus indicator for primary and secondary action links. */
+.button:focus-visible {
+  /* Uses the brand focus colour to identify the focused action. */
+  outline: 2px solid var(--border-focus);
+  /* Separates the focus indicator from the button's existing border. */
+  outline-offset: 2px;
+}
+
+/* Defines the appearance of disabled primary and secondary action links. */
+.button[aria-disabled="true"] {
+  /* Uses the disabled colours specified in the design system. */
+  background-color: var(--bg-disabled);
+  color: var(--text-disabled);
+  border-color: transparent;
+  /* Removes elevation to reduce visual prominence. */
+  box-shadow: none;
+  /* Indicates that the action is unavailable. */
+  cursor: not-allowed;
+}
+
+/* Provides a visible keyboard focus indicator for both brand logo links. */
+.navbar-logo:focus-visible {
+  /* Uses the shared brand focus coour for accessibility. */
+  outline: 2px solid var(--border-focus);
+  /* Prevents the outline from touching the logo. */
+  outline-offset: 4px;
+  /* Maintains consistent focus indicator styling. */
+  border-radius: 4px;
 }
