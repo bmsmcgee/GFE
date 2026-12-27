@@ -1,33 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <!-- [Delete this comment] This file is the main file for the challenge. For the most part, you should be editing this file. -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GreatFrontEnd Projects</title>
+    <!-- Identifies the project in browser tabs, bookmarks and search results. -->
+    <title>Navbar Component | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loads only the Noto Sans font weights required by the design, avoiding unnecessary italic styles and font weights. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Tailwind CDN allows you to use Tailwind classes immediately in your HTML without any installation steps. 
-      If you're not using Tailwind, you may delete the <script> -->
-    <!-- Get started on Tailwind: https://tailwindcss.com/docs/installation/play-cdn -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
     <link rel="icon" href="img/favicon.ico" sizes="any" />
-    <style>
-      /* You may write styles inside this <style> tag or within `css/style.css`. */
-    </style>
   </head>
   <body>
-    <!-- Add your site or application content here -->
-    <h1 class="text-5xl text-center font-semibold pt-20">
-      Hello world! Write your content here.
-    </h1>
+    <!-- Uses header to identify the site's introductory content, including its primary navigation. -->
+    <header class="site-header">
+      <!-- Uses nav to identify the primary navigation landmark. The aria-label describes its purpose to assistive technologies. -->
+      <nav class="navbar" aria-label="Main navigation">
+        <!-- Uses an anchor to make the brand logo a navigable link. The placeholder href represents the future homepage destination. -->
+        <a class="navbar-logo" href="#">
+          <!-- Uses the supplied SVG for scalable, resolution-independent rendering. The alt text provides an accessible name for the link. -->
+          <img src="./img/abstractly.svg" alt="Abstractly home" />
+        </a>
+        <!-- Uses an unordered list to semantically group related navigation links. The links have no meaningful sequential order. -->
+        <ul class="navbar-links">
+          <!-- Each list item contains an anchor representing a navigation destination. Placeholder href valiues are used until actual pages exist. -->
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <!-- Groups the primary and secondary navigation actions so their layout and responsive visibility can be controlled together. -->
+        <div class="navbar-actions">
+          <!-- Secondary action: navigates to additional product information. -->
+          <a class="button button-secondary" href="#">Learn more</a>
+          <!-- Primary action: navigates to the pricing or purchase page. -->
+          <a class="button button-primary" href="#">See pricing</a>
+        </div>
+        <!-- Uses a button because opening the mobile menu is an action, rather than navigation to another page. -->
+        <button
+          class="navbar-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <!-- Decorative hamburger icon. Hidden from assistive technologies because the button already has an accessible name. -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <!-- Provides a visual overlay behind the mobile navigation panel. Hidden from assistive technologies because it is decorative. Initially hidden because the mobile menu starts closed. -->
+    <div class="mobile-menu-backdrop" aria-hidden="true" hidden></div>
+    <!-- Represents the modal mobile navigation panel. The dialog role identifies it as a separate interactive window. The aria-modal attribute indicates that background content should be unavailable while the menu is open. -->
+    <div
+      class="mobile-menu"
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <!-- Groups the brand logo and close button into a single container for horizontal alignment within the mobile menu. -->
+      <div class="mobile-menu-header">
+        <!-- Reuses the navbar-logo class to maintain consistent branding and avoid duplicating logo styles. -->
+        <a class="navbar-logo" href="#">
+          <img src="./img/abstractly.svg" alt="Abstractly home" />
+        </a>
+        <!-- Uses a native button because closing the menu is an action. -->
+        <button
+          class="mobile-menu-close"
+          type="button"
+          aria-label="Close navigation menu"
+        >
+          <!-- Decorative close icon hidden from assistive technologies because the button already has an accessible name. -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 10.586 16.95 5.636 18.364 7.05 13.414 12 18.364 16.95 16.95 18.364 12 13.414 7.05 18.364 5.636 16.95 10.586 12 5.636 7.05 7.05 5.636 12 10.586Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <!-- Establishes a navigation landmark within the mobile dialog. -->
+      <nav class="mobile-menu-nav" aria-label="Main navigation">
+        <!-- Groups related navigation destinations into a semantic list. -->
+        <ul class="mobile-menu-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Groups the mobile action links so they can be positioned together at the bottom of the slideout menu. -->
+      <div class="mobile-menu-actions">
+        <!-- Reuses the shared secondary button stules from the desktop navbar. -->
+        <a class="button button-secondary" href="#">Learn more</a>
+        <!-- Reuses the shared primary button styles from the desktop navbar. -->
+        <a class="button button-primary" href="#">See pricing</a>
+      </div>
+    </div>
 
     <!-- Attribute this challenge to yourself! -->
     <div class="credits" data-gfe-screenshot-exclude="true">
@@ -35,12 +127,15 @@
       <a
         href="https://www.greatfrontend.com/projects?ref=challenges"
         target="_blank"
+        rel="noopener noreferrer"
         >GreatFrontEnd Projects</a
       >. Built by
       <a
-        href="https://www.greatfrontend.com/projects/u/username"
+        href="https://www.greatfrontend.com/projects/u/bmsmcgee"
         target="_blank"
-        >Your Name</a
+        rel="noopener noreferrer"
+      >
+        Brandon McGee </a
       >.
     </div>
     <script src="js/index.js"></script>
