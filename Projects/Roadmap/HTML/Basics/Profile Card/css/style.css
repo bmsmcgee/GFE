@@ -10,6 +10,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* Creates a diagonal gradient from light grey to darker grey to establish the page background behind the profile card. */
+  background: linear-gradient(150deg, #f9fafb, #d2d6db);
 }
 
 * {
@@ -28,4 +30,183 @@ body {
 .credits a {
   color: #000;
   font-weight: bold;
+}
+
+.profile-page {
+  /* Uses Flexbox to horizontally centre the profile card. */
+  display: flex;
+  justify-content: center;
+  /* Positions the card 200px from the top of the page while maintaining 16px of horizontal spacing on narrow screens. */
+  padding: 200px 16px 0;
+}
+
+.profile-card {
+  /* Maintains the required 340px width while allowing the card to shrink on narrower screens. */
+  width: 100%;
+  max-width: 340px;
+  /* Provides internal spacing between the card edges and content. */
+  padding: 24px 16px;
+  /* Establishes the card's surface and rounded corners. */
+  background-color: #fff;
+  border-radius: 8px;
+  /* Adds subtle elevation to separate the card from the background. */
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 10%),
+    0 1px 2px rgb(0 0 0 / 6%);
+  /* Arranges the profile details and actions vertically. */
+  display: flex;
+  flex-direction: column;
+  /* Separates the profile details from the contact and social links. */
+  gap: 40px;
+  /* Horizontally centres the text throughout the card. */
+  text-align: center;
+}
+
+.profile-card-details {
+  /* Arranges the avatar, identity and biography vertically. */
+  display: flex;
+  flex-direction: column;
+  /* Horizontally centres the elements within the details section. */
+  align-items: center;
+  /* Maintains consistent spacing between the three content groups. */
+  gap: 24px;
+}
+
+.profile-card-avatar {
+  /* Establishes consistent square dimensions for the avatar. */
+  width: 64px;
+  height: 64px;
+  /* Preserves the image's aspect ratio while filling its container. */
+  object-fit: cover;
+  /* Creates a circular profile image. */
+  border-radius: 50%;
+}
+
+.profile-card-identity {
+  /* Arranges the profile name and job title vertically. */
+  display: flex;
+  flex-direction: column;
+  /* Maintains a small, consistent gap between the name and job title. */
+  gap: 4px;
+}
+
+.profile-card-name {
+  /* Removes the browser's default heading margins so spacing is controlled by the parent container. */
+  margin: 0;
+  /* Establishes the primary heading's typography. */
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  /* Applies the design system's primary text colour. */
+  color: #171717;
+}
+
+.profile-card-role {
+  /* Removes default paragraph margins so the parent container controls spacing through its gap property. */
+  margin: 0;
+  /* Establishes smaller, regular-weight supporting text. */
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  /* Applies the design system's secondary text colour. */
+  color: #525252;
+}
+
+.profile-card-bio {
+  /* Removes default parapgraph margins so spacing is controlled by the parent container. */
+  margin: 0;
+  /* Establishes readable, regular-weight body text. */
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  /* Applies the design system's secondary text colour. */
+  color: #525252;
+}
+
+.profile-card-actions {
+  /* Arranges the contact link and social media navigation vertically. */
+  display: flex;
+  flex-direction: column;
+  /* Allows both elements to occupy the available container width. */
+  align-items: stretch;
+  /* Maintains consistent spacing between the contact link and social media navigation. */
+  gap: 24px;
+}
+
+.profile-card-contact {
+  /* Centres the link text horizontally and vertically. */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Creates a 44px height with the specified line height while allowing the link to grow if the text wraps. */
+  padding: 10px 16px;
+  /* Establishes the primary action's typography. */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  /* Applies the design system's primary brand colour and contrasting white text. */
+  background-color: #4338ca;
+  color: #fff;
+  /* Softens the corners of the contact link. */
+  border-radius: 4px;
+}
+
+.profile-card-contact:hover {
+  /* Applies the emphasized brand colour when the user positions their pointer over the contact link. */
+  background-color: #3730a3;
+}
+
+.profile-card-contact:focus-visible {
+  /* Provides a visible brand-coloured focus indicator when navigating with a keyboard. */
+  outline: 2px solid #4f46e5;
+  /* Separates the focus indicator from the link's edges to improve visibility without affecting the layout. */
+  outline-offset: 2px;
+}
+
+.profile-card-socials {
+  /* Arranges the social media links horizontally. */
+  display: flex;
+  /* Centres the group of links within the card. */
+  justify-content: center;
+  /* Vertically aligns the links along the cross axis. */
+  align-items: center;
+  /* Maintains consistent spacing between adjacent links. */
+  gap: 16px;
+}
+
+.profile-card-social-link {
+  /* Centres the SVG icon horizontally and vertically. */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  /* Creates a 36px interactive area around the 20pc icon. */
+  width: 36px;
+  height: 36px;
+  /* Applies the brand colour inherited by the SVG through its currentColor fill attribute. */
+  color: #4338ca;
+  /* Establishes rounded corners for hover and focus states. */
+  border-radius: 4px;
+  /* Removes the browser's default link underline. */
+  text-decoration: none;
+}
+
+.profile-card-social-link:hover {
+  /* Applies a subtle brand-coloured background to provide visual feedback when hovering over a social media link. */
+  background-color: #eef2ff;
+}
+
+.profile-card-social-link:focus-visible {
+  /* Provides a visible brand-coloured focus indicator when navigating between social links using a keyboard. */
+  outline: 2px solid #4f46e5;
+  /* Separates the outline from the interactive area's edges without affecting the layout. */
+  outline-offset: 2px;
+}
+
+/* Returns the attribution to the normal document flow on shorter viewports to prevent overlapping the card. */
+@media (max-height:720px) {
+  .credits {
+    position: static;
+    margin: 24px;
+  }
 }
