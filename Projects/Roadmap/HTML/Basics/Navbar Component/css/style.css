@@ -59,6 +59,7 @@ body {
   position: fixed;
   bottom: 24px;
   left: 24px;
+  right: 24px;
   font-size: 11px;
   text-align: center;
 }
@@ -205,7 +206,7 @@ body {
   /* Separates the focus indicator from the element's boundary. */
   outline-offset: 4px;
   /* Softens the corners of the focus indicator. */
-  border-radius: 4px;
+  border-radius: var(--button-border-radius);
 }
 
 /* Provides a visual feedback when hovering over a secondary action link. */
@@ -249,5 +250,212 @@ body {
   /* Prevents the outline from touching the logo. */
   outline-offset: 4px;
   /* Maintains consistent focus indicator styling. */
-  border-radius: 4px;
+  border-radius: var(--button-border-radius);
+}
+
+.navbar-menu-toggle,
+.mobile-menu-close {
+  /* Provides a consistent 44px by 44px interactive area. */
+  width: var(--button-min-height);
+  height: var(--button-min-height);
+  /* Removes the browser's default button styling. */
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  /* Applies the design system's icon colour. */
+  color: var(--icon-emphasize);
+  /* Establishes rounded corners for interaction states. */
+  border-radius: var(--button-border-radius);
+  /* Indicates that the button is interactive. */
+  cursor: pointer;
+  /* Centers the SVG icon within either button's interactive area whenever the button is displayed as a Flexbox container. */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Provides visual feedback when hovering over either icon button. */
+.navbar-menu-toggle:hover,
+.mobile-menu-close:hover {
+  /* Uses the neutral hover background from the design system. */
+  background-color: var(--bg-hover);
+  /* Darkens the icon to emphasize the interactive element. */
+  color: var(--text-primary);
+}
+
+/* Provides a visible keyboard focus indicator for both icon buttons. */
+.navbar-menu-toggle:focus-visible,
+.mobile-menu-close:focus-visible {
+  /* Uses the shared brand focus colour for visual consistency. */
+  outline: 2px solid var(--border-focus);
+  /* Separates the focus indicator from the button's boundary. */
+  outline-offset: 2px;
+}
+
+/* Creates a full-screen overlay behind the mobile navigation panel. */
+.mobile-menu-backdrop {
+  /* Positions the backdrop relative to the viewport. */
+  position: fixed;
+  /* Extends the backdrop to all four viewport edges. */
+  inset: 0;
+  /* Darkens the underlying page while the menu is open. */
+  background-color: rgb(0 0 0 / 70%);
+  /* Positions the backdrop above the underlying page content. */
+  z-index: 100;
+}
+
+/* Establishes the dimensions and positioning of the slideout panel. */
+.mobile-menu {
+  /* Positions the panel against the viewport's left edge. */
+  position: fixed;
+  inset: 0 auto 0 0;
+  /* Limits the panel width while preserving space for the backdrop. */
+  width: calc(100% - 16px);
+  max-width: 360px;
+  /* Applies the white background specified in the reference design. */
+  background-color: var(--bg-white);
+  /* Allows vertical scrolling when content exceeds the available height. */
+  overflow-y: auto;
+  /* Positions the panel above the backdrop. */
+  z-index: 101;
+  /* Arranges the menu header, navigation links and actionlinks vertically. */
+  flex-direction: column;
+  /* Provides consistent internal spacing around the panel content. */
+  padding: 28px 16px 16px;
+}
+
+/* Enables the vertical Flexbox layout only when the menu is visible. */
+.mobile-menu:not([hidden]) {
+  display: flex;
+}
+
+/* Controls the horizontal arrangement of the mobile menu header. */
+.mobile-menu-header {
+  /* Arranges the brand logo and close button horizontally. */
+  display: flex;
+  /* Vertically centers both elements. */
+  align-items: center;
+  /* Positions the logo on the left and close button on the right. */
+  justify-content: space-between;
+  /* Prevents the header from shrinking when vertical space is limited. */
+  flex-shrink: 0;
+}
+
+/* Centers the SVG icon within the close button's interactive area. */
+.mobile-menu-close {
+  display: inline-flex;
+  /* Aligns the close icon closer to the panel's right edge while preserving its 44px interactive area. */
+  margin-right: -10px;
+}
+
+/* Establishes spacing between the menu header and navigation links. */
+.mobile-menu-nav {
+  margin-top: 16px;
+  /* Preserves the navigation are's height on shorter viewports. */
+  flex-shrink: 0;
+}
+
+/* Removes default browser styling from the mobile navigation list. */
+.mobile-menu-links {
+  /* Removes the default bullet points. */
+  list-style: none;
+  /* Removes the default spacing around the list. */
+  margin: 0;
+  /* Removes the default list indentation. */
+  padding: 0;
+}
+
+/* Defines the appearance and interactive area of mobile navigation links. */
+.mobile-menu-links a {
+  /* Makes the entire row interactive and vertically centers the text. */
+  display: flex;
+  align-items: center;
+  /* Provides an adequate touch target and horizontal text indentation. */
+  min-height: var(--button-min-height);
+  padding-inline: 12px;
+  /* Applies the mobile navigation typography. */
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--text-secondary);
+  /* Removes the default underline and rounds the interactive area. */
+  text-decoration: none;
+  border-radius: var(--button-border-radius);
+}
+
+/* Provides visual feedback when hovering over a mobile navigation link. */
+.mobile-menu-links a:hover {
+  /* Highlights the entire interactive row. */
+  background-color: var(--bg-hover);
+  /* Emphasizes the navigation link text. */
+  color: var(--text-primary);
+}
+
+/* Provides a visible focus indicator for keyboard navigation. */
+.mobile-menu-links a:focus-visible {
+  /* Highlights the focused link using the shared brand focus colour. */
+  outline: 2px solid var(--border-focus);
+  /* Creates separation between the link and its focus indicator. */
+  outline-offset: 2px;
+}
+
+/* Controls the laout and positioning of the mobile menu action links. */
+.mobile-menu-actions {
+  /* Stacks the action links vertically. */
+  display: flex;
+  flex-direction: column;
+  /* Maintains consistent spacing between the action links. */
+  gap: 16px;
+  /* Pushes the action links to the bottom of the menu panel. */
+  margin-top: auto;
+  /* Maintains minimum separation from the navigation links. */
+  padding-top: 24px;
+  /* Prevents the action container from shrinking on shorter viewports. */
+  flex-shrink: 0;
+}
+
+/* Adjusts action link typography for smaller viewports. */
+.mobile-menu-actions .button {
+  /* Reduces the text size while maintaining readability. */
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Reduces spacing on smaller desktop viewports to prevent overflow. */
+@media (1024px <= width < 1200px) {
+  .navbar {
+    gap: 48px;
+  }
+}
+
+/* Applies the tablet and mobile navigation layout when the viewport is narrower than 1024px. */
+@media (width < 1024px) {
+  /* Removes the desktop navigation and action links from the layout, accessibility tree and keyboard tab order. */
+  .navbar-links,
+  .navbar-actions {
+    display: none;
+  }
+
+  /* Positions the brand logo and hamburger button at opposite ends of the navbar on tablet and mobile devices. */
+  .navbar {
+    /* Distributes the available space between the visible elements. */
+    justify-content: space-between;
+    /* Removes the fixed desktop spacing to prevent overflow on narrower viewports. */
+    gap: 0;
+  }
+
+  /* Displays the hamburger button on tablet and mobile devices. */
+  .navbar-menu-toggle {
+    /* Makes the button visible and centers its SVG icon. */
+    display: inline-flex;
+    /* Compensates for the internal icon spacing while preserving the full 44px interactive touch target. */
+    margin-right: -10px;
+  }
+}
+
+/* Adjusts the navbar's horizontal spacing for mobile devices. */
+@media (width < 768px) {
+  .navbar {
+    /* Reduces horizontal padding to maximize available space while maintaining the design's mobile margins. */
+    padding-inline: 16px;
+  }
 }
