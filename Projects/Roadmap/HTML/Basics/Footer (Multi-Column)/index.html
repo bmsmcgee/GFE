@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <!-- [Delete this comment] This file is the main file for the challenge. For the most part, you should be editing this file. -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hero Section | GreatFrontEnd Projects</title>
+    <!-- Identifies the project in browser tabs, bookmarks, and search results. -->
+    <title>Footer (Multi-Column) | GreatFrontEnd Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,41 +12,225 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Tailwind CDN allows you to use Tailwind classes immediately in your HTML without any installation steps. 
-      If you're not using Tailwind, you may delete the <script> -->
-    <!-- Get started on Tailwind: https://tailwindcss.com/docs/installation/play-cdn -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
     <link rel="icon" href="img/favicon.ico" sizes="any" />
-    <style>
-      /* You may write styles inside this <style> tag or within `css/style.css`. */
-    </style>
   </head>
   <body>
-    <!-- Add your site or application content here -->
-    <h1 class="text-5xl text-center font-semibold pt-20">
-      Hello world! Write your content here.
-    </h1>
+    <!-- Defines the page-level footer containing newsletter registration, company information, navigation links, and copyright details. -->
+    <footer class="site-footer">
+      <!-- Provides a persistent live region for newsletter subscription feedback. JavaScript will populate this container after an API response. The status role announces updates without interrupting the user. -->
+      <div class="newsletter-toast" role="status" aria-atomic="true"></div>
+      <!-- Constrains the footer content width and provides a shared container for consistent spacing and responsive alignment. -->
+      <div class="footer-container">
+        <!-- Groups the newsletter introduction and subscription form into a distinct, semantically meaningful section. -->
+        <section
+          class="newsletter-section"
+          aria-labelledby="newsletter-heading"
+        >
+          <!-- Groups the newsletter heading and description so they can be positioned together independently of the subscription form. -->
+          <div class="newsletter-intro">
+            <!-- Identifies the newsletter section and provides its accessible name through the section's aria-labelledby attribute. -->
+            <h2 id="newsletter-heading">Join our newsletter</h2>
+            <!-- Describes the newsletter's purpose and expected frequency. -->
+            <p>We'll send you a nice letter once per week. No spam.</p>
+          </div>
+          <!-- Groups the newsletter subscription controls and handles form submission. Native validation popups are disabled so we can provide custom, accessible validation messages using JavaScript. -->
+          <form class="newsletter-form" novalidate>
+            <!-- Groups the email label, input, and validation message so they remain together when the form changes its responsive lauout. -->
+            <div class="newsletter-field">
+              <!-- Provides an accessible name for the email input. The for attribute associates the label with the input's ID. The visually-hidden class will hide the label visually while keeping it accessible to assistive technologies. -->
+              <label for="newsletter-email" class="visually-hidden">
+                Email address
+              </label>
+              <!-- Collects the user's email address for newsletter registration. The ID associates the input with its accessible label. The email type enables built-in email format validation. The name identifies the field when accessing form data. Autocomplete allows browsers to suggest saved email addresses. Required prevents an empty value from being considered valid. -->
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                class="newsletter-input"
+                placeholder="Enter your email"
+                autocomplete="email"
+                aria-describedby="newsletter-email-error"
+                required
+              />
+              <!-- Displays custom email validation messages. The ID allows the message to be associated with the email input. The live region annouces validation messages to assistive technologies when its content changes. -->
+              <p
+                id="newsletter-email-error"
+                class="newsletter-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <!-- Submits the newsletter form, triggering email validation and the subscription request through JavaScript. The submit type also supports keyboard-based form submission. -->
+            <button type="submit" class="newsletter-button">Subscribe</button>
+          </form>
+        </section>
+        <!-- Groups the company branding and navigation sections into a shared container for the responsive multi-column layout. -->
+        <div class="footer-information">
+          <!-- Groups the company logo and catchphrase into a single grid item so they remain together across all responsive layouts. -->
+          <div class="footer-brand">
+            <!-- Displays the StyleNest company logo. The alt attribute provides the company name to users who cannot see the image or when the image fails to load. -->
+            <img
+              src="./img/logo.svg"
+              alt="StyleNest"
+              class="footer-logo"
+              width="105"
+              height="32"
+            />
+            <!-- Describes the company's brand identity and purpose. -->
+            <p class="footer-catchphrase">
+              Craft stunning style journeys that weave more joy into every
+              thread.
+            </p>
+          </div>
+          <!-- Defines a navigation landmark for the shop category links. The aria-labelledby attribute associates the navigation with its corresponding heading. -->
+          <nav
+            class="footer-navigation"
+            aria-labelledby="shop-categories-heading"
+          >
+            <!-- Identifies the shop categories navigation and provides its accessible name through the aria-labelled attribute. -->
+            <h2 id="shop-categories-heading" class="footer-navigation-heading">
+              Shop categories
+            </h2>
+            <!-- Groups the shop category links into an unordered list. Each list item represents an individual navigation destination. -->
+            <ul class="footer-navigation-list">
+              <li><a href="#">Unisex</a></li>
+              <li><a href="#">Women</a></li>
+              <li><a href="#">Men</a></li>
+            </ul>
+          </nav>
+          <!-- Defines a separate navigation landmark for the shop collection links. The aria-labelledby attribute distinguishes this navigation from the shop categories navigation. -->
+          <nav
+            class="footer-navigation"
+            aria-labelledby="shop-collections-heading"
+          >
+            <!-- Identifies the shop collections navigation and provides its accessible name through the aria-labelledby attribute. -->
+            <h2 id="shop-collections-heading" class="footer-navigation-heading">
+              Shop collections
+            </h2>
+            <!-- Groups the shop collection links into an unordered list. Reuses the navigation list class to maintain consistent styling and spacing across both navigation columns. -->
+            <ul class="footer-navigation-list">
+              <li><a href="#">Latest arrivals</a></li>
+              <li><a href="#">Urban Oasis</a></li>
+              <li><a href="#">Cozy Comfort</a></li>
+              <li><a href="#">Fresh Fusion</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- Groups the copyright notice and social media links into a shared container for responsive positioning. -->
+        <div class="footer-bottom">
+          <!-- Displays the company's copyright notice. The span isolates the year so JavaScript can update it dynamically without modifying the surrounding text. -->
+          <p class="footer-copyright">
+            &copy; <span id="copyright-year">2026</span> StyleNest, Inc. All
+            rights reserved.
+          </p>
+          <!-- Defines a navigation landmark for the company's social media links. The aria-label provides an accessible name because the navigation does not have a visible heading in the reference design. -->
+          <nav class="footer-socials" aria-label="Social media">
+            <!-- Groups the social media links into an unordered list. Each list item will contain an accessible, icon-only link representing an individual social media platform. -->
+            <ul class="footer-socials-list">
+              <!-- Provides an icon-only link with an accessible name. The SVG is hidden from assistive technologies because the anchor's aria-label already identifies its purpose. -->
+              <li>
+                <a href="#" aria-label="YouTube">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21.543 6.498C22 8.28 22 12 22 12s0 3.72-.457 5.502c-.254.985-.997 1.76-1.938 2.022C17.896 20 12 20 12 20s-5.896 0-7.605-.476c-.941-.262-1.684-1.037-1.938-2.022C2 15.72 2 12 2 12s0-3.72.457-5.502c.254-.985.997-1.76 1.938-2.022C6.104 4 12 4 12 4s5.896 0 7.605.476c.941.262 1.684 1.037 1.938 2.022ZM10 15.5l6-3.5-6-3.5v7Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <!-- Provides an accessible, icon-only Instagram navigation link. The SVG inherits the anchor's color for consistent interactive states. -->
+              <li>
+                <a href="#" aria-label="Instagram">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C14.717 2 15.056 2.01 16.122 2.06C17.187 2.11 17.912 2.277 18.55 2.525C19.21 2.779 19.766 3.123 20.322 3.678C20.877 4.234 21.221 4.79 21.475 5.45C21.722 6.087 21.89 6.813 21.94 7.878C21.987 8.944 22 9.283 22 12C22 14.717 21.99 15.056 21.94 16.122C21.89 17.187 21.722 17.912 21.475 18.55C21.221 19.21 20.877 19.766 20.322 20.322C19.766 20.877 19.21 21.221 18.55 21.475C17.912 21.722 17.187 21.89 16.122 21.94C15.056 21.987 14.717 22 12 22C9.283 22 8.944 21.99 7.878 21.94C6.813 21.89 6.088 21.722 5.45 21.475C4.79 21.221 4.234 20.877 3.678 20.322C3.123 19.766 2.779 19.21 2.525 18.55C2.277 17.912 2.11 17.187 2.06 16.122C2.013 15.056 2 14.717 2 12C2 9.283 2.01 8.944 2.06 7.878C2.11 6.813 2.277 6.088 2.525 5.45C2.779 4.79 3.123 4.234 3.678 3.678C4.234 3.123 4.79 2.779 5.45 2.525C6.088 2.277 6.813 2.11 7.878 2.06C8.944 2.013 9.283 2 12 2ZM12 7C9.237 7 7 9.239 7 12C7 14.763 9.239 17 12 17C14.763 17 17 14.761 17 12C17 9.237 14.761 7 12 7ZM18.5 6.75C18.5 6.06 17.94 5.5 17.25 5.5C16.56 5.5 16 6.06 16 6.75C16 7.44 16.56 8 17.25 8C17.94 8 18.5 7.44 18.5 6.75ZM12 9C13.657 9 15 10.343 15 12C15 13.657 13.657 15 12 15C10.343 15 9 13.657 9 12C9 10.343 10.343 9 12 9Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <!-- Provides an accessible, icon-only Facebook navigation link. The SVG inherits the anchor's color for consistent interactive states. -->
+              <li>
+                <a href="#" aria-label="Facebook">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <!-- Provides an accessible, icon-only GitHub navigation link. The SVG inherits the anchor's color for consistent interactive states. -->
+              <li>
+                <a href="#" aria-label="GitHub">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C6.477 2 2 6.477 2 12C2 16.419 4.865 20.166 8.84 21.489C9.34 21.581 9.523 21.272 9.523 21.008C9.523 20.77 9.514 20.142 9.509 19.308C6.727 19.912 6.14 17.966 6.14 17.966C5.685 16.81 5.029 16.502 5.029 16.502C4.121 15.881 5.098 15.894 5.098 15.894C6.102 15.965 6.63 16.925 6.63 16.925C7.522 18.454 8.971 18.012 9.54 17.756C9.631 17.11 9.889 16.669 10.175 16.419C7.954 16.166 5.62 15.308 5.62 11.477C5.62 10.385 6.01 9.492 6.649 8.792C6.546 8.539 6.203 7.522 6.747 6.145C6.747 6.145 7.587 5.876 9.497 7.17C10.295 6.948 11.15 6.837 12 6.833C12.85 6.837 13.705 6.948 14.503 7.17C16.413 5.876 17.253 6.145 17.253 6.145C17.797 7.522 17.454 8.539 17.351 8.792C17.99 9.492 18.38 10.385 18.38 11.477C18.38 15.318 16.042 16.163 13.814 16.411C14.173 16.722 14.492 17.332 14.492 18.262C14.492 19.599 14.48 20.677 14.48 21.008C14.48 21.275 14.66 21.587 15.168 21.488C19.138 20.162 22 16.417 22 12C22 6.477 17.523 2 12 2Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <!-- Provides an accessible, icon-only X (formerly Twitter) navigation link. The SVG inherits the anchor's color for consistent interactive states. -->
+              <li>
+                <a href="#" aria-label="X (formerly Twitter)">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M17.6874 3.0625H20.7208L14.0941 10.6364L21.89 20.9375H15.786L11.0052 14.6869L5.5351 20.9375H2.49988L9.58779 12.8364L2.10999 3.0625H8.36888L12.6903 8.77573L17.6874 3.0625ZM16.6228 19.1225H18.3037L7.45559 4.78211H5.65185L16.6228 19.1225Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </footer>
 
-    <!-- Home
-    Features
-    Pricing
-    About us
-    Contact
-    Learn more
-    See pricing -->
-
-    <!-- Attribute this challenge to yourself! -->
+    <!-- Attributes the original design to GreatFrontEnd and links to the developer's GreatFrontEnd project profile. External links open in a new tab without granting access to the originating browser window. -->
     <div class="credits">
       A challenge by
       <a
-        href="https://www.greatfrontend.com/projects?ref=challenges"
+        href="https://www.greatfrontend.com/projects"
         target="_blank"
+        rel="noopener noreferrer"
         >GreatFrontEnd Projects</a
       >. Built by
-      <a href="https://www.greatfrontend.com/u/your_username" target="_blank"
-        >Your Name</a
+      <a
+        href="https://www.greatfrontend.com/projects/u/bmsmcgee"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Brandon McGee</a
       >.
     </div>
     <script src="js/index.js"></script>
