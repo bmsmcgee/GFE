@@ -321,11 +321,20 @@ body {
   flex-direction: column;
   /* Provides consistent internal spacing around the panel content. */
   padding: 28px 16px 16px;
+  /* Positions the mobile menu outside the viewport in its closed state. */
+  transform: translateX(-100%);
+  /* Animates horizontal movement when the menu changes state. */
+  transition: transform 300ms ease-in-out;
 }
 
 /* Enables the vertical Flexbox layout only when the menu is visible. */
 .mobile-menu:not([hidden]) {
   display: flex;
+}
+
+/* Moves the mobile menu into the viewport when its open state is active. */
+.mobile-menu.is-open {
+  transform: translateX(0);
 }
 
 /* Controls the horizontal arrangement of the mobile menu header. */
@@ -457,5 +466,13 @@ body {
   .navbar {
     /* Reduces horizontal padding to maximize available space while maintaining the design's mobile margins. */
     padding-inline: 16px;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  /* Disables the slideout animation for users who prefer reduced motion. */
+  .mobile-menu {
+    transition: none;
   }
 }
