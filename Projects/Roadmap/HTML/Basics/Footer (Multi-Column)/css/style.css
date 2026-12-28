@@ -1,27 +1,537 @@
-/* Put any custom CSS styles here.  */
-/* Be sure to delete the <style> tag in index.html if you want to use this stylesheet. */
-body {
-  margin: 0;
-  font-family: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
-    sans-serif;
-  min-height: 100vh;
+/* Defines reusable design tokens based on the project's style guide. Centralizing these values ensures consistency and simplifies maintenance. */
+:root {
+  /* Typography */
+  --font-family: "Noto Sans", sans-serif;
+
+  /* Text colors */
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #737373;
+  --text-disabled: #a3a3a3;
+  --text-white: #ffffff;
+  --text-error: #dc2626;
+  --text-success: #15803d;
+
+  /* Background colors */
+  --bg-primary: #ffffff;
+  --bg-tertiary: #fafafa;
+  --bg-disabled: #f5f5f5;
+  --bg-brand: #4338ca;
+  --bg-brand-hover: #3730a3;
+  --bg-error-subtle: #fef2f2;
+  --bg-success-subtle: #f0fdf4;
+
+  /* Border colors */
+  --border-primary: #e5e5e5;
+  --border-input: #8a8a8a;
+  --border-brand: #4f46e5;
+  --border-brand-subtle: #c7d2fe;
+  --border-error-subtle: #fecaca;
+
+  /* Icon colors */
+  --icon-primary: #737373;
+  --icon-hover: #525252;
+
+  /* Layout constraints */
+  --container-max-width: 1280px;
 }
 
-* {
+/* Establishes the page's default typography, background, minimum height, and spacing around the footer. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-primary);
+  background: linear-gradient(150deg, #f9fafb, #d2d6db);
+}
+
+/* Removes browser-defined margins from headings, paragraphs, and unordered lists so spacing can be controlled explicitly. */
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+/* Removes default list indentation and bullet markers from the footer navigation and social media lists. */
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Ensures form controls inherit the page's typography instead of using browser-specific font defaults. */
+input,
+button {
+  font: inherit;
+}
+
+/* Includes padding and borders within an element's declared dimensions. Applies the same box model to generated pseudo-elements. */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-.credits {
-  color: #777;
+/* Visually hides an element while keeping it available to assistive technologies, such as screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Creates the white footer panel and centers its content vertically. The minimum height accounts for the body's 16px padding on both sides of the vertical axis while allowing the panel to grow with its content. */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 32px);
+  background-color: var(--bg-primary);
+  border-radius: 6px;
+  box-shadow: 
+    0 1px 3px rgb(0 0 0 / 10%),
+    0 1px 2px rgb(0 0 0 / 6%);
+}
+
+/* Constrains the footer content width and centers it horizontally. Establishes mobile-first spacing between the three main sections. */
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: 48px 16px;
+}
+
+/* Arranges the newsletter introduction and subscription form vertically on mobile devices with consistent spacing. */
+.newsletter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Arranges the newsletter heading and description vertically with consistent spacing between the two text elements. */
+.newsletter-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Establishes the newsletter heading typography according to the project's design guide. */
+.newsletter-intro h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+/* Establishes the newsletter description typography. Uses a secondary text colour to distinguish supporting information from the primary heading. */
+.newsletter-intro p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+/* Stacks the email field and Subscribe button vertically on mobile. The gap maintains consistent spacing between the form controls. */
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Arranges the email input and validation message vertically. Allows the field to shrink within responsive flex layouts. */
+.newsletter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Establishes the email input's default appearance, dimensions, typography, and internal spacing based on the design guide. */
+.newsletter-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* Applies the design guide's placeholder text colour. Explicit opacity ensures consistent rendering across browsers. */
+.newsletter-input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+/* Provides a visible focus indicator when the email input is active. The box shadow creates an outer focus ring without affecting layout. */
+.newsletter-input:focus {
+  outline: none;
+  border-color: var(--border-brand);
+  box-shadow: 0 0 0 4px var(--border-brand-subtle);
+}
+
+/* Visually distinguishes the disabled input from its interactive state and indicates that the user cannot currently modify its value. */
+.newsletter-input:disabled {
+  background-color: var(--bg-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Applies an error border when JavaScript identifies an invalid or missing email address. */
+.newsletter-input[aria-invalid="true"] {
+  border-color: var(--text-error);
+}
+
+/* Maintains a visible focus indicator when an invalid email input receives focus, while preserving its error appearance. */
+.newsletter-input[aria-invalid="true"]:focus {
+  border-color: var(--text-error);
+  box-shadow: 0 0 0 4px var(--border-error-subtle);
+}
+
+/* Establishes the typography and error colour for email validation messages displayed beneath the inpout. */
+.newsletter-error {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--text-error);
+}
+
+/* Visually hides the validation message when empty without removing the live region from the accessibility tree. */
+.newsletter-error:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Establishes the Subscribe button's default appearance, dimensions, typography, and interactive cursor. */
+.newsletter-button {
+  min-height: 40px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--bg-brand);
+  color: var(--text-white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+/* Darkens the button's background when an enabled button is hovered over, providing visual interaction feedback. */
+.newsletter-button:not(:disabled):hover {
+  background-color: var(--bg-brand-hover);
+}
+
+/* Procides a visible focus ring when the Subscribe button receives keyboard focus without changing its dimensions. */
+.newsletter-button:focus-visible {
+  outline: 2px solid var(--border-brand);
+  outline-offset: 2px;
+}
+
+/* Visually distinguishes the disabled button from its interactive state and indicates that newsletter submission is temporarily unavailable. */
+.newsletter-button:disabled {
+  background-color: var(--bg-disabled);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Establishes the mobile-first grid for the company branding and both shop navigation sections. */
+.footer-information {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 32px;
+}
+
+/* Spans all four grid columns on mobile devices. Arranges the company logo and catchphrase vertically with consistent spacing and left alignment. */
+.footer-brand {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+/* Maintains the logo's intrinsic aspect ratio and prevents it from exceeding the available width of its container. */
+.footer-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Establishes the catchphrase typography and constrains its width to maintain readable line lengths. */
+.footer-catchphrase {
+  max-width: 360px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+/* Spans all four grid columns on mobile devices. Arranges the navigation heading and its list vertically with consistent spacing between them. */
+.footer-navigation {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Establishes consistent typography for both navigation headings. Transforms the text to uppercase without modifying the HTML content. */
+.footer-navigation-heading {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* Arranges the navigation links vertically with consistent spacing across both shop navigation sections. */
+.footer-navigation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Establishes consistent typography and appearance for all shop category and collection navigation links. */
+.footer-navigation-list a {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+/* Darkens navigation links when hovered over, providing visual feedback that they are interactive. */
+.footer-navigation-list a:hover {
+  color: var(--text-primary);
+}
+
+/* Provides a visible focus indicator for keyboard navigation without affecting the link's dimensions or surrounding layout. */
+.footer-navigation-list a:focus-visible {
+  outline: 2px solid var(--border-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Stacks the copyright notice and social media navigator on mobile. Adds a decorative divider and spacing above the bottom section. */
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-primary);
+}
+
+/* Establishes the copyright notice typography using a secondary text colour to distinguish it from the primary footer content. */
+.footer-copyright {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+/* Arranges the social media links horizontally with consistent spacing and allows wrapping when horizontal space is limited. */
+.footer-socials-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Establishes consistent dimensions and default colours for all social media links while centering their SVG icons. */
+.footer-socials-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--icon-primary);
+  text-decoration: none;
+}
+
+/* Darkens the social media icons when hovered over, providing visual feedback without changing their dimensions. */
+.footer-socials-list a:hover {
+  color: var(--icon-hover);
+}
+
+/* Provides a visible focus indicator around social media links when navigating with a keyboard without affecting their dimensions. */
+.footer-socials-list a:focus-visible {
+  outline: 2px solid var(--border-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Positions the newsletter notification at the top center of the viewport without affecting the surrounding footer layout. */
+.newsletter-toast {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 64px);
+  /* Establishes the toast's pill-shapped appearance and typography. The background and text colours will depend on the response state. */
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* Visually hides the toast when no notification is present while keeping the live region available to assistive technology. */
+.newsletter-toast:empty {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Applies the success colour scheme when the newsletter subscription has been completed successfully. */
+.newsletter-toast--success {
+  background-color: var(--bg-success-subtle);
+  color: var(--text-success);
+}
+
+/* Applies the error colour scheme when a newsletter subscription request fails. */
+.newsletter-toast--error {
+  background-color: var(--bg-error-subtle);
+  color: var(--text-error);
+}
+
+/* Creates a white pill-shaped status label that inherits the success or error text colour from the parent toast. */
+.newsletter-toast-status {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-primary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  white-space: nowrap;
+}
+
+/* Allows the notification message to shrink and wrap within the available space without causing horizontal overflow. */
+.newsletter-toast-message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Keeps the project attribution in the normal document flow to prevent it from overlapping the footer content. */
+.credits {
+  margin-top: 16px;
   font-size: 11px;
+  line-height: 16px;
+  color: var(--text-tertiary);
   text-align: center;
 }
 
 .credits a {
   color: #000;
   font-weight: bold;
+}
+
+/* Applies tablet-specific layout adjustments when the viewport reaches a minimum width of 768px. */
+@media (min-width: 768px) {
+  /* Increases the vertical spacing between footer sections and the vertical padding within the content container. */
+  .footer-container {
+    gap: 64px;
+    padding-block: 96px;
+  }
+
+  /* Reduces the spacing between the newsletter introduction and subscription form on tablet and larger screens. */
+  .newsletter-section {
+    gap: 24px;
+  }
+
+  /* Arranges the email field and subscribe button horizontally while keeping them aligned when validation errors appear. */
+  .newsletter-form {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* Establishes the preferred width of the newsletter field while allowing it to shrink when horizontal space is limited. */
+  .newsletter-field {
+    flex: 0 1 270px;
+  }
+
+  /* Preserves the subscribe button's natural width when horizontal space becomes limited within the form. */
+  .newsletter-button {
+    flex-shrink: 0;
+  }
+
+  /* Expands the footer information grid to six equal-width columns and increases the spacing between grid items. */
+  .footer-information {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 48px;
+  }
+
+  /* Allows the brand section to occupy all six columns of the tablet grid, creating a dedicated row. */
+  .footer-brand {
+    grid-column: span 6;
+  }
+
+  /* Allows each navigation section to occupy three of the six available grid columns, positioning them side by side. */
+  .footer-navigation {
+    grid-column: span 3;
+  }
+
+  /* Positions the copyright notice and social media navigation horizontally while allowing wrapping if space is insufficient. */
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* Applies desktop-specific layout adjustments when the viewport reaches a minimum width of 1024px. */
+@media (min-width: 1024px) {
+  /* Increases horizontal padding to provide additional spacing between the footer content and container edges. */
+  .footer-container {
+    padding-inline: 32px;
+  }
+
+  /* Positions the newsletter introduction and subscription form horizontally at opposite ends of the content container. */
+  .newsletter-section {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  /* Prevents the newsletter form from shrinking when positioned alongside the newsletter introduction on desktop. */
+  .newsletter-form {
+    flex-shrink: 0;
+  }
+
+  /* Expands the footer information grid to twelve equal-width columns, allowing all three sections to occupy a single row. */
+  .footer-information {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Distributes the copyright notice and social media navigation to opposite ends of the footer on desktop screens. */
+  .footer-bottom {
+    justify-content: space-between;
+  }
 }
